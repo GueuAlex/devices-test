@@ -1,0 +1,17 @@
+/* Pages de texte (politique de confidentialite) : une colonne lisible, tokens du theme */
+
+.doc {
+  max-width: 680px; margin: 0 auto;
+  padding: max(32px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(48px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  display: flex; flex-direction: column; gap: 12px;
+  font-size: 15.5px; line-height: 1.6;
+}
+.doc .d1 { font-size: clamp(28px, 7vw, 38px); margin-bottom: 4px; }
+.doc .date { color: var(--text-3); font-size: 13.5px; }
+.doc h2 { font: 700 21px/1.2 var(--f-titre); letter-spacing: -.015em; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.doc h3 { font: 700 17px/1.25 var(--f-titre); color: var(--brand); margin-top: 10px; }
+.doc p, .doc li { color: var(--text-2); }
+.doc b { color: var(--text); font-weight: 700; }
+.doc ul { display: flex; flex-direction: column; gap: 8px; padding-left: 20px; }
+.doc li::marker { color: var(--bordeaux-300); }
+.doc a { color: var(--brand); font-weight: 600; }

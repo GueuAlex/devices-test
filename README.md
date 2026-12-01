@@ -26,6 +26,7 @@ Verdict : rouge (système, caméra ou QR), ambre (« QR seulement » ou « À v�
 site/            page publiée (seul dossier servi, via la branche gh-pages)
   index.html     le test
   qr.html        le QR code de test en grand, pour un second écran
+  confidentialite.html  politique de confidentialité d'IziAdmin, IziTools et Test IziAdmin (générée)
   js/config.js   réglages : numéro WhatsApp, lien iPhone, délais
   js/tests/      système, caméra, QR, stickers, son et vibration
   js/ui/         écrans et icônes
@@ -70,3 +71,14 @@ Le script lance les tests, recalcule `gh-pages` depuis `site/` et pousse `main` 
 - Polices : SIL Open Font License 1.1 (Bricolage Grotesque, Hanken Grotesk, JetBrains Mono).
 - jsQR 1.4.0 : Apache-2.0 (`site/vendor/jsQR.LICENSE`).
 - QR code de test généré avec `qrcode` 1.5.4 (MIT) ; contenu : `IZIADMIN-TEST-TELEPHONE-2026`.
+
+## Politique de confidentialité
+
+En ligne : https://gueualex.github.io/devices-test/confidentialite.html (URL donnée à Google Play et à l'App Store).
+
+La source est `iziadmin/docs/specs/politique-confidentialite.md`. Après une modification :
+
+```bash
+python3 scripts/generer-politique.py ../iziadmin/docs/specs/politique-confidentialite.md
+./scripts/publier.sh
+```
