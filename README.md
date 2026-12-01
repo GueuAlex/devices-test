@@ -4,6 +4,8 @@ Page web qui vérifie en deux minutes si le téléphone d'un bénévole pourra c
 
 Maquette validée : `iziadmin/docs/maquettes/test-compatibilite.html`.
 
+**Android :** un téléphone compatible voit d'abord l'écran « Installez l'application de test ». Il télécharge l'APK Test IziAdmin (dépôt GueuAlex/izi-test, lien `lienAndroid` de `site/js/config.js`, toujours la dernière release). Le lien « Je ne peux pas installer l'application » lance le test dans la page, sans l'étape des stickers. Choix du premier écran : `site/js/premier-ecran.js`.
+
 ## Ce que la page teste
 
 | Test | Android (Chrome) | iPhone |
@@ -38,6 +40,7 @@ scripts/         publier.sh : publication sur GitHub Pages
 Dans `site/js/config.js` :
 
 - `whatsapp` : numéro de coordination, chiffres seuls au format international. Vide, WhatsApp laisse choisir la discussion.
+- `lienAndroid` : APK de l'application de test. Vide, les Android font le test dans la page.
 - `lienIphone` : lien TestFlight ou App Store d'IziAdmin. Vide, pas de bouton.
 
 ## Commandes

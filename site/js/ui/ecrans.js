@@ -27,6 +27,27 @@ export function accueil(etat) {
     <a class="lnk mta" href="qr.html">Afficher le QR code de test sur cet écran</a>`;
 }
 
+export function applicationAndroid() {
+  const etapes = [
+    ['Téléchargez l’application', 'Si Chrome prévient, touchez « Télécharger quand même »'],
+    ['Ouvrez le fichier', 'Touchez « Ouvrir » à la fin du téléchargement'],
+    ['Autorisez l’installation', 'Touchez « Paramètres », activez « Autoriser depuis cette source », puis revenez'],
+    ['Installez, puis ouvrez « Test IziAdmin »', 'Si Play Protect s’affiche : « Plus de détails », puis « Installer quand même »'],
+  ];
+  const liste = etapes.map(([t, d], i) =>
+    `<div class="li"><span class="bub">${i + 1}</span><div class="grow"><b>${t}</b><span>${d}</span></div></div>`).join('');
+  return `
+    <div class="halo"><div class="wm">izi<b>admin</b></div><p>Test de compatibilité · ${CONFIG.evenement}</p></div>
+    <div class="c g8">
+      ${titre('Installez l’application de test')}
+      <p class="s">Sur Android, le test se fait dans une petite application. Elle s’installe en une minute et ne contacte aucun serveur.</p>
+    </div>
+    <a class="btn" href="${echapper(CONFIG.lienAndroid)}">${icone('telecharger')}Télécharger l’application</a>
+    <div class="card">${liste}</div>
+    ${bandeau('Ces alertes sont normales : l’application ne vient pas du Play Store. Vous pourrez la supprimer après le test.', { icone: icone('info') })}
+    <button class="lnk" type="button" data-action="test-navigateur">Je ne peux pas installer l’application</button>`;
+}
+
 export function ordinateur() {
   return `
     <div class="c ctr g16 mt8">

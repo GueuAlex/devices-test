@@ -9,6 +9,10 @@ export const CONFIG = Object.freeze({
   // Vide : WhatsApp laisse le benevole choisir la discussion (le groupe des benevoles par exemple).
   whatsapp: '2250789062079',
 
+  // APK de l'application de test (release GitHub de GueuAlex/izi-test, lien fixe vers la
+  // derniere version). Vide : les Android font le test dans la page, comme les iPhone.
+  lienAndroid: 'https://github.com/GueuAlex/izi-test/releases/latest/download/test-iziadmin.apk',
+
   // Lien d'installation d'IziAdmin sur iPhone (TestFlight ou App Store). Vide : pas de lien affiche.
   lienIphone: '',
 

@@ -7,6 +7,7 @@ import { lecteurStickersAccessible, testerLectureStickers, deduireStickersIos, M
 import { jouerSonValide, vibrer, vibrationDisponible } from './tests/retours.js';
 import { calculerVerdict } from './verdict.js';
 import { composerMessage, lienWhatsApp, creerReference } from './message.js';
+import { premierEcran } from './premier-ecran.js';
 import * as ecrans from './ui/ecrans.js';
 import { ecranVerdict, CLASSE_FOND } from './ui/ecran-verdict.js';
 import { prochaineEtape } from './ui/lignes.js';
@@ -27,6 +28,8 @@ const etat = {
   qr: { etat: 'non_teste', ms: null },
   qrFait: false,
   stickers: null,
+  // Test dans la page sans l'etape des stickers (application impossible a installer)
+  sansStickers: false,
   modeleIos: null,
   son: null,
   vibration: null,
@@ -63,6 +66,7 @@ function afficher(ecran) {
 
 const RENDUS = {
   accueil: ecrans.accueil,
+  'application-android': ecrans.applicationAndroid,
   ordinateur: ecrans.ordinateur,
   'autre-navigateur': ecrans.autreNavigateur,
   etapes: ecrans.etapes,
@@ -89,7 +93,7 @@ function resultatsActuels() {
 async function demarrer() {
   etat.systeme = await detecterSysteme();
   etat.lecteurStickers = lecteurStickersAccessible();
-  afficher(etat.systeme.plateforme === 'autre' ? 'ordinateur' : 'accueil');
+  afficher(premierEcran(etat.systeme));
 }
 
 function lancerTests(nom) {
@@ -109,7 +113,9 @@ function lancerTests(nom) {
     const deduit = deduireStickersIos(etat.systeme);
     etat.stickers = deduit === 'question' ? null : deduit;
   }
-  if (etat.systeme.plateforme === 'android' && !etat.lecteurStickers) {
+  if (etat.systeme.plateforme === 'android' && etat.sansStickers) {
+    etat.stickers = 'non_teste';
+  } else if (etat.systeme.plateforme === 'android' && !etat.lecteurStickers) {
     afficher('autre-navigateur');
     return;
   }
@@ -196,6 +202,10 @@ const ACTIONS = {
       etat.lienCopie = false;
     }
     afficher();
+  },
+  'test-navigateur': () => {
+    etat.sansStickers = true;
+    afficher('accueil');
   },
   'sans-chrome': () => {
     etat.stickers = 'non_teste';
