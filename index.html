@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F2EFEE">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>IziAdmin · Test du téléphone</title>
+  <link rel="icon" href="assets/icone.png">
+  <link rel="preload" href="fonts/BricolageGrotesque-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/HankenGrotesk-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/composants.css">
+</head>
+<body>
+  <div class="cam-fond" id="fond-camera" hidden><video playsinline muted autoplay></video></div>
+  <main class="ecran" id="app" aria-live="polite">
+    <p class="s">Chargement du test…</p>
+  </main>
+  <noscript><main class="ecran"><p class="s">Ce test a besoin de JavaScript. Ouvrez ce lien dans Chrome ou Safari.</p></main></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
