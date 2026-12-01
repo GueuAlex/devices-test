@@ -21,7 +21,8 @@ Verdict : rouge (système, caméra ou QR), ambre (« QR seulement » ou « À v�
 ## Arborescence
 
 ```
-site/            page publiée (seul dossier servi)
+site/            page publiée (seul dossier servi, via la branche gh-pages)
+scripts/         publier.sh
   index.html     le test
   qr.html        le QR code de test en grand, pour un second écran
   js/config.js   réglages : numéro WhatsApp, lien iPhone, délais
@@ -44,13 +45,22 @@ Dans `site/js/config.js` :
 ```bash
 npm test                                         # tests unitaires
 cd site && python3 -m http.server 8766           # essai local (http://127.0.0.1:8766)
+./scripts/publier.sh                             # publication
 ```
 
 La caméra exige HTTPS sur téléphone : l'essai réel se fait sur la page publiée.
 
 ## Publication
 
-GitHub Pages par GitHub Actions (`.github/workflows/pages.yml`) : tests, puis publication du dossier `site/` à chaque push sur `main`. Dans le dépôt GitHub : Settings › Pages › Source : « GitHub Actions ».
+Page en ligne : **https://gueualex.github.io/devices-test/** (QR de test : `qr.html`).
+
+GitHub Pages sert la branche `gh-pages`, qui ne contient que le dossier `site/`. Pour publier une modification, une fois commitée :
+
+```bash
+./scripts/publier.sh
+```
+
+Le script lance les tests, recalcule `gh-pages` depuis `site/` et pousse `main` et `gh-pages`. Pas de GitHub Actions : le compte GitHub bloque les workflows (problème de facturation au 1er décembre 2026), alors que la publication par branche fonctionne.
 
 ## Licences
 
