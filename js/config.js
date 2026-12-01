@@ -7,7 +7,7 @@ export const CONFIG = Object.freeze({
 
   // Numero WhatsApp de coordination, au format international, chiffres seuls (ex : 2250700000000).
   // Vide : WhatsApp laisse le benevole choisir la discussion (le groupe des benevoles par exemple).
-  whatsapp: '',
+  whatsapp: '2250789062079',
 
   // Lien d'installation d'IziAdmin sur iPhone (TestFlight ou App Store). Vide : pas de lien affiche.
   lienIphone: '',
