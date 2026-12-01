@@ -2,6 +2,8 @@
   "name": "iziadmin-test-telephone",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node --test tests/*.test.mjs",
-    "publier": "./scripts/publier.sh" }
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "publier": "./scripts/publier.sh"
+  }
 }

@@ -22,7 +22,6 @@ Verdict : rouge (système, caméra ou QR), ambre (« QR seulement » ou « À v�
 
 ```
 site/            page publiée (seul dossier servi, via la branche gh-pages)
-scripts/         publier.sh
   index.html     le test
   qr.html        le QR code de test en grand, pour un second écran
   js/config.js   réglages : numéro WhatsApp, lien iPhone, délais
@@ -31,6 +30,7 @@ scripts/         publier.sh
   js/verdict.js  règles du verdict
   js/message.js  message WhatsApp
 tests/           tests unitaires (node --test)
+scripts/         publier.sh : publication sur GitHub Pages
 ```
 
 ## Avant la mise en ligne
