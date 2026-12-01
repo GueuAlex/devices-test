@@ -1,0 +1,40 @@
+/* Tokens du theme v2 d'IziAdmin (identiques a IziTools) et polices embarquees */
+
+@font-face { font-family: 'Bricolage Grotesque'; font-weight: 700; font-display: swap; src: url('../fonts/BricolageGrotesque-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'Bricolage Grotesque'; font-weight: 800; font-display: swap; src: url('../fonts/BricolageGrotesque-ExtraBold.ttf') format('truetype'); }
+@font-face { font-family: 'Hanken Grotesk'; font-weight: 400; font-display: swap; src: url('../fonts/HankenGrotesk-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Hanken Grotesk'; font-weight: 600; font-display: swap; src: url('../fonts/HankenGrotesk-SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'Hanken Grotesk'; font-weight: 700; font-display: swap; src: url('../fonts/HankenGrotesk-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400; font-display: swap; src: url('../fonts/JetBrainsMono-Regular.ttf') format('truetype'); }
+
+:root {
+  /* Marque */
+  --bordeaux-950: #2B0B0D; --bordeaux-800: #4B1416; --bordeaux-700: #631B1C; --bordeaux-600: #7E2527;
+  --bordeaux-300: #D8A8A4; --bordeaux-100: #F3E2DF;
+  /* Neutres, legerement teintes bordeaux */
+  --craie: #F2EFEE; --carte: #FFFFFF; --trait: #E4DEDC; --trait-fort: #CFC6C4;
+  --encre: #1B1315; --encre-2: #5E5356; --encre-3: #93888B;
+  /* Etats */
+  --succes: #14734A; --succes-fond: #DCF1E5;
+  --alerte: #E9A23B; --alerte-texte: #6B3C06; --alerte-fond: #FCEBD0;
+  --erreur: #B3271E; --erreur-fond: #FBE0DC;
+  /* Typographie */
+  --f-titre: 'Bricolage Grotesque', 'Arial Narrow', system-ui, sans-serif;
+  --f-texte: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-code: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  /* Rayons */
+  --rad: 18px;
+
+  /* Roles, redefinis par les ecrans pleine couleur */
+  --bg: var(--craie); --surface: var(--carte); --line: var(--trait); --line-2: var(--trait-fort);
+  --text: var(--encre); --text-2: var(--encre-2); --text-3: var(--encre-3);
+  --brand: var(--bordeaux-700); --on-brand: #fff; --brand-soft: var(--bordeaux-100);
+
+  color-scheme: light;
+}
+
+/* Ecrans pleine couleur : verdicts et camera */
+body.ok   { --bg: var(--succes); --text: #fff; --text-2: rgba(255,255,255,.86); --text-3: rgba(255,255,255,.68); --surface: rgba(255,255,255,.15); --line: rgba(255,255,255,.22); --line-2: rgba(255,255,255,.45); }
+body.warn { --bg: var(--alerte); --text: #2A1702; --text-2: rgba(42,23,2,.82); --text-3: rgba(42,23,2,.64); --surface: rgba(255,255,255,.3); --line: rgba(42,23,2,.16); --line-2: rgba(42,23,2,.38); }
+body.err  { --bg: var(--erreur); --text: #fff; --text-2: rgba(255,255,255,.88); --text-3: rgba(255,255,255,.7); --surface: rgba(255,255,255,.15); --line: rgba(255,255,255,.22); --line-2: rgba(255,255,255,.45); }
+body.cam  { --bg: #120A0B; --text: #fff; --text-2: rgba(255,255,255,.84); --text-3: rgba(255,255,255,.64); --surface: rgba(255,255,255,.14); --line: rgba(255,255,255,.2); --line-2: rgba(255,255,255,.42); }
