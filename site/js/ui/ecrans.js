@@ -124,7 +124,7 @@ function actionSuivante(etat, suivante) {
         <button class="btn" type="button" data-action="camera"${occupe}>${icone('camera')}Tester la caméra</button>`;
     case 'qr':
       return `<button class="btn" type="button" data-action="camera"${occupe}>${icone('qr')}Lire le QR code de test</button>
-        <button class="lnk" type="button" data-action="sans-qr">Je n’ai pas d’autre écran</button>`;
+        <button class="lnk" type="button" data-action="sans-qr">Passer à l’étape suivante</button>`;
     case 'stickers':
       if (ios) {
         return `${bandeau('Sur iPhone, une page web ne peut pas tester la lecture des stickers. Elle est déduite de la version d’iOS.', { icone: icone('info') })}
@@ -195,7 +195,7 @@ export function lectureQr(etat) {
     </div>
     <div class="c ctr g8">
       ${etat.camera.lampe ? `<button class="rb" type="button" data-action="lampe" aria-pressed="${scan.lampeAllumee}" aria-label="Lampe">${icone('lampe')}</button><span class="rb-l">Lampe</span>` : ''}
-      <button class="lnk" type="button" data-action="sans-qr">Je n’ai pas d’autre écran</button>
+      <button class="lnk" type="button" data-action="sans-qr">Passer à l’étape suivante</button>
     </div>`;
 }
 
