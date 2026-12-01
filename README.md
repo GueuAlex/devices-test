@@ -79,6 +79,8 @@ En ligne : https://gueualex.github.io/devices-test/confidentialite.html (URL don
 La source est `iziadmin/docs/specs/politique-confidentialite.md`. Après une modification :
 
 ```bash
-python3 scripts/generer-politique.py ../iziadmin/docs/specs/politique-confidentialite.md
+python3 scripts/generer-politique.py ../iziadmin/docs/specs/politique-confidentialite.md --autonome ../iziadmin/docs/specs/politique-confidentialite.html
 ./scripts/publier.sh
 ```
+
+`--autonome` écrit aussi un fichier HTML unique (styles et polices intégrés, aucune ressource externe), destiné au site izibillet.com.
